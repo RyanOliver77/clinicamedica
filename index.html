@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Clínica Médica</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Sistema de Clínica Médica</h1>
+</header>
+
+<nav>
+<button onclick="show('pacientes')">Pacientes</button>
+<button onclick="show('medicos')">Médicos</button>
+<button onclick="show('consultas')">Consultas</button>
+<button onclick="show('uml')">UML</button>
+</nav>
+
+<section id="pacientes" class="active">
+<h2>Pacientes</h2>
+<input id="nomePaciente" placeholder="Nome">
+<input id="idadePaciente" placeholder="Idade">
+<button onclick="addPaciente()">Adicionar</button>
+<div id="listaPacientes"></div>
+</section>
+
+<section id="medicos">
+<h2>Médicos</h2>
+<input id="nomeMedico" placeholder="Nome">
+<input id="especialidadeMedico" placeholder="Especialidade">
+<button onclick="addMedico()">Adicionar</button>
+<div id="listaMedicos"></div>
+</section>
+
+<section id="consultas">
+<h2>Consultas</h2>
+<input id="pacienteConsulta" placeholder="Paciente">
+<input id="medicoConsulta" placeholder="Médico">
+<input id="dataConsulta" type="date">
+<button onclick="addConsulta()">Agendar</button>
+<div id="listaConsultas"></div>
+</section>
+
+<section id="uml">
+<h2>Documentação UML</h2>
+<div class="card">
+<h3>Diagrama de Classes</h3>
+<p>Paciente (id, nome, idade)</p>
+<p>Médico (id, nome, especialidade)</p>
+<p>Consulta (id, paciente, medico, data)</p>
+</div>
+<div class="card">
+<h3>Casos de Uso</h3>
+<ul>
+<li>Cadastrar paciente</li>
+<li>Cadastrar médico</li>
+<li>Agendar consulta</li>
+</ul>
+</div>
+<div class="card">
+<h3>Arquitetura</h3>
+<p>Apresentação → Controle → Negócio → Dados</p>
+</div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

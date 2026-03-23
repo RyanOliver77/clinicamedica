@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Documentação UML - Clínica Médica</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2 {
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 5px;
+}
+
+.box {
+    border: 2px solid #333;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+    border-radius: 8px;
+    background: #ecf0f1;
+}
+
+.line {
+    text-align: center;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Documentação UML - Sistema Clínica Médica</h1>
+</header>
+
+<section>
+
+<div class="card">
+<h2>1. Diagrama de Classes</h2>
+
+<div class="box">
+<strong>Paciente</strong><br>
+- id<br>
+- nome<br>
+- idade
+</div>
+
+<div class="box">
+<strong>Médico</strong><br>
+- id<br>
+- nome<br>
+- especialidade
+</div>
+
+<div class="box">
+<strong>Consulta</strong><br>
+- id<br>
+- paciente<br>
+- medico<br>
+- data
+</div>
+
+<div class="line">Paciente ─── Consulta ─── Médico</div>
+
+</div>
+
+<div class="card">
+<h2>2. Diagrama de Casos de Uso</h2>
+
+<p><strong>Ator:</strong> Recepcionista</p>
+
+<ul>
+<li>Cadastrar Paciente</li>
+<li>Cadastrar Médico</li>
+<li>Agendar Consulta</li>
+<li>Visualizar Consultas</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h2>3. Diagrama de Sequência</h2>
+
+<p>
+Recepcionista → Sistema → Cadastro → Banco de Dados → Confirmação
+</p>
+
+<button onclick="simularSequencia()">Simular Fluxo</button>
+<p id="fluxo"></p>
+
+</div>
+
+<div class="card">
+<h2>4. Diagrama de Atividades</h2>
+
+<p>
+Início → Cadastrar Dados → Validar → Salvar → Confirmar → Fim
+</p>
+
+</div>
+
+<div class="card">
+<h2>5. Arquitetura do Sistema</h2>
+
+<p><strong>Camadas:</strong></p>
+
+<ul>
+<li>Apresentação (Interface)</li>
+<li>Controle (Regras JS)</li>
+<li>Negócio (Lógica)</li>
+<li>Dados (Arrays / Futuro Banco)</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h2>6. Ciclo de Vida do Software</h2>
+
+<p>
+Requisitos → Análise → Projeto → Implementação → Testes → Manutenção
+</p>
+
+</div>
+
+<div class="card">
+<h2>7. Considerações Éticas (LGPD)</h2>
+
+<ul>
+<li>Proteção de dados sensíveis</li>
+<li>Consentimento do paciente</li>
+<li>Transparência no uso das informações</li>
+<li>Segurança no armazenamento</li>
+</ul>
+
+</div>
+
+</section>
+
+<script>
+function simularSequencia(){
+    let fluxo = [
+        "Recepcionista inicia ação",
+        "Sistema recebe dados",
+        "Validação realizada",
+        "Dados armazenados",
+        "Confirmação exibida"
+    ];
+
+    let output = "";
+    fluxo.forEach((etapa, i)=>{
+        setTimeout(()=>{
+            document.getElementById("fluxo").innerHTML += etapa + "<br>";
+        }, i * 800);
+    });
+}
+</script>
+
+</body>
+</html>
